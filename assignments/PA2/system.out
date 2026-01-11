@@ -1,0 +1,10 @@
+#name "simple.cl"
+#1 CLASS
+#1 TYPEID Test
+#1 '{'
+#1 OBJECTID x
+#1 ':'
+#1 TYPEID Int
+#1 ';'
+#1 '}'
+#1 ';'

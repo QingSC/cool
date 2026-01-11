@@ -1,0 +1,23 @@
+void BoolConst::code_def(ostream& s, int boolclasstag)
+{
+  // 先生成 GC 标记
+  s << WORD << "-1" << endl;
+  
+  // 生成标签
+  code_ref(s);
+  s << LABEL;
+  
+  // 类标签
+  s << WORD << boolclasstag << endl;
+  
+  // 对象大小
+  s << WORD << (DEFAULT_OBJFIELDS + BOOL_SLOTS) << endl;
+  
+  // 分发表
+  s << WORD;
+  s << Bool << DISPTAB_SUFFIX;
+  s << endl;
+  
+  // 布尔值
+  s << WORD << val << endl;
+}

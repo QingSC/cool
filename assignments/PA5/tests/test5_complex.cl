@@ -1,0 +1,6 @@
+-- 测试复杂算术
+class Main inherits IO {
+    main() : Object {
+        out_int(1 + 2 + 3 + 4 + 5)
+    };
+};

@@ -1,0 +1,2301 @@
+# start of generated code
+# ========== 开始代码生成 ==========
+# Building method offsets
+# DEBUG: Class order in protObjs:
+#   0: Object
+#   1: IO
+#   2: Int
+#   3: Bool
+#   4: String
+#   5: StackNode
+#   6: Stack
+#   7: Main
+# Class Object base offset: 3
+# Class IO base offset: 7
+# Class Int base offset: 3
+# Class Bool base offset: 3
+# Class String base offset: 3
+# Class StackNode base offset: 3
+#   Method init -> offset 3
+#   Method getItem -> offset 4
+#   Method getNext -> offset 5
+# Class Stack base offset: 7
+#   Method isEmpty -> offset 7
+#   Method push -> offset 8
+#   Method peek -> offset 9
+#   Method pop -> offset 10
+#   Method print -> offset 11
+# Class Main base offset: 7
+# 1. 生成全局数据
+	.data
+	.align	2
+	.globl	class_nameTab
+	.globl	Main_protObj
+	.globl	Int_protObj
+	.globl	String_protObj
+	.globl	bool_const0
+	.globl	bool_const1
+	.globl	_int_tag
+	.globl	_bool_tag
+	.globl	_string_tag
+	.globl	class_objTab
+	.globl	_MemMgr_INITIALIZER
+	.globl	_MemMgr_COLLECTOR
+	.globl	_MemMgr_TEST
+heap_start:	.word	0
+	.align 2
+str_buffer:
+	.space 256
+_int_tag:
+	.word	2
+_bool_tag:
+	.word	3
+_string_tag:
+	.word	4
+# 2. 生成GC选择
+	.globl	_MemMgr_INITIALIZER
+_MemMgr_INITIALIZER:
+	.word	_NoGC_Init
+	.globl	_MemMgr_COLLECTOR
+_MemMgr_COLLECTOR:
+	.word	_NoGC_Collect
+	.globl	_MemMgr_TEST
+_MemMgr_TEST:
+	.word	0
+# 3. 生成常量
+	.word	-1
+str_const37:
+	.word	4
+	.word	11
+	.word	String_dispTab
+	.word	int_const2
+	.ascii	"---- Bottom of Stack ----"
+	.byte	0	
+	.align	2
+	.word	-1
+str_const36:
+	.word	4
+	.word	10
+	.word	String_dispTab
+	.word	int_const3
+	.ascii	"---- Top of Stack ----"
+	.byte	0	
+	.align	2
+	.word	-1
+str_const35:
+	.word	4
+	.word	8
+	.word	String_dispTab
+	.word	int_const4
+	.ascii	"Stack is empty."
+	.byte	0	
+	.align	2
+	.word	-1
+str_const34:
+	.word	4
+	.word	8
+	.word	String_dispTab
+	.word	int_const5
+	.ascii	"Stack printed"
+	.byte	0	
+	.align	2
+	.word	-1
+str_const33:
+	.word	4
+	.word	5
+	.word	String_dispTab
+	.word	int_const1
+	.byte	0	
+	.align	2
+	.word	-1
+str_const32:
+	.word	4
+	.word	6
+	.word	String_dispTab
+	.word	int_const6
+	.ascii	"Main"
+	.byte	0	
+	.align	2
+	.word	-1
+str_const31:
+	.word	4
+	.word	6
+	.word	String_dispTab
+	.word	int_const7
+	.ascii	"Stack"
+	.byte	0	
+	.align	2
+	.word	-1
+str_const30:
+	.word	4
+	.word	7
+	.word	String_dispTab
+	.word	int_const8
+	.ascii	"StackNode"
+	.byte	0	
+	.align	2
+	.word	-1
+str_const29:
+	.word	4
+	.word	6
+	.word	String_dispTab
+	.word	int_const9
+	.ascii	"String"
+	.byte	0	
+	.align	2
+	.word	-1
+str_const28:
+	.word	4
+	.word	6
+	.word	String_dispTab
+	.word	int_const6
+	.ascii	"Bool"
+	.byte	0	
+	.align	2
+	.word	-1
+str_const27:
+	.word	4
+	.word	5
+	.word	String_dispTab
+	.word	int_const10
+	.ascii	"Int"
+	.byte	0	
+	.align	2
+	.word	-1
+str_const26:
+	.word	4
+	.word	5
+	.word	String_dispTab
+	.word	int_const11
+	.ascii	"IO"
+	.byte	0	
+	.align	2
+	.word	-1
+str_const25:
+	.word	4
+	.word	7
+	.word	String_dispTab
+	.word	int_const12
+	.ascii	"_prim_slot"
+	.byte	0	
+	.align	2
+	.word	-1
+str_const24:
+	.word	4
+	.word	7
+	.word	String_dispTab
+	.word	int_const8
+	.ascii	"SELF_TYPE"
+	.byte	0	
+	.align	2
+	.word	-1
+str_const23:
+	.word	4
+	.word	7
+	.word	String_dispTab
+	.word	int_const8
+	.ascii	"_no_class"
+	.byte	0	
+	.align	2
+	.word	-1
+str_const22:
+	.word	4
+	.word	8
+	.word	String_dispTab
+	.word	int_const5
+	.ascii	"<basic class>"
+	.byte	0	
+	.align	2
+	.word	-1
+str_const21:
+	.word	4
+	.word	12
+	.word	String_dispTab
+	.word	int_const13
+	.ascii	"This line will not be reached.\n"
+	.byte	0	
+	.align	2
+	.word	-1
+str_const20:
+	.word	4
+	.word	15
+	.word	String_dispTab
+	.word	int_const14
+	.ascii	"Now trying to pop from an empty stack...\n"
+	.byte	0	
+	.align	2
+	.word	-1
+str_const19:
+	.word	4
+	.word	11
+	.word	String_dispTab
+	.word	int_const15
+	.ascii	"Popping all elements...\n"
+	.byte	0	
+	.align	2
+	.word	-1
+str_const18:
+	.word	4
+	.word	10
+	.word	String_dispTab
+	.word	int_const3
+	.ascii	"Popping an element...\n"
+	.byte	0	
+	.align	2
+	.word	-1
+str_const17:
+	.word	4
+	.word	5
+	.word	String_dispTab
+	.word	int_const11
+	.ascii	"\n\n"
+	.byte	0	
+	.align	2
+	.word	-1
+str_const16:
+	.word	4
+	.word	6
+	.word	String_dispTab
+	.word	int_const9
+	.ascii	"Object"
+	.byte	0	
+	.align	2
+	.word	-1
+str_const15:
+	.word	4
+	.word	10
+	.word	String_dispTab
+	.word	int_const16
+	.ascii	"Peeking top element: "
+	.byte	0	
+	.align	2
+	.word	-1
+str_const14:
+	.word	4
+	.word	5
+	.word	String_dispTab
+	.word	int_const10
+	.ascii	"Bob"
+	.byte	0	
+	.align	2
+	.word	-1
+str_const13:
+	.word	4
+	.word	6
+	.word	String_dispTab
+	.word	int_const7
+	.ascii	"Alice"
+	.byte	0	
+	.align	2
+	.word	-1
+str_const12:
+	.word	4
+	.word	12
+	.word	String_dispTab
+	.word	int_const13
+	.ascii	"Pushing 'Alice', 100, 'Bob'...\n"
+	.byte	0	
+	.align	2
+	.word	-1
+str_const11:
+	.word	4
+	.word	5
+	.word	String_dispTab
+	.word	int_const10
+	.ascii	"No\n"
+	.byte	0	
+	.align	2
+	.word	-1
+str_const10:
+	.word	4
+	.word	6
+	.word	String_dispTab
+	.word	int_const6
+	.ascii	"Yes\n"
+	.byte	0	
+	.align	2
+	.word	-1
+str_const9:
+	.word	4
+	.word	9
+	.word	String_dispTab
+	.word	int_const17
+	.ascii	"Is stack empty? "
+	.byte	0	
+	.align	2
+	.word	-1
+str_const8:
+	.word	4
+	.word	10
+	.word	String_dispTab
+	.word	int_const18
+	.ascii	"--- Stack Demo ---\n\n"
+	.byte	0	
+	.align	2
+	.word	-1
+str_const7:
+	.word	4
+	.word	11
+	.word	String_dispTab
+	.word	int_const19
+	.ascii	"---- Bottom of Stack ----\n"
+	.byte	0	
+	.align	2
+	.word	-1
+str_const6:
+	.word	4
+	.word	9
+	.word	String_dispTab
+	.word	int_const20
+	.ascii	"Unprintable Object\n"
+	.byte	0	
+	.align	2
+	.word	-1
+str_const5:
+	.word	4
+	.word	5
+	.word	String_dispTab
+	.word	int_const21
+	.ascii	"\n"
+	.byte	0	
+	.align	2
+	.word	-1
+str_const4:
+	.word	4
+	.word	10
+	.word	String_dispTab
+	.word	int_const22
+	.ascii	"---- Top of Stack ----\n"
+	.byte	0	
+	.align	2
+	.word	-1
+str_const3:
+	.word	4
+	.word	9
+	.word	String_dispTab
+	.word	int_const17
+	.ascii	"Stack is empty.\n"
+	.byte	0	
+	.align	2
+	.word	-1
+str_const2:
+	.word	4
+	.word	13
+	.word	String_dispTab
+	.word	int_const23
+	.ascii	"Error: pop from an empty stack.\n"
+	.byte	0	
+	.align	2
+	.word	-1
+str_const1:
+	.word	4
+	.word	13
+	.word	String_dispTab
+	.word	int_const24
+	.ascii	"Error: peek from an empty stack.\n"
+	.byte	0	
+	.align	2
+	.word	-1
+str_const0:
+	.word	4
+	.word	7
+	.word	String_dispTab
+	.word	int_const25
+	.ascii	"stack.cl"
+	.byte	0	
+	.align	2
+	.word	-1
+int_const25:
+	.word	2
+	.word	4
+	.word	Int_dispTab
+	.word	8
+	.word	-1
+int_const24:
+	.word	2
+	.word	4
+	.word	Int_dispTab
+	.word	33
+	.word	-1
+int_const23:
+	.word	2
+	.word	4
+	.word	Int_dispTab
+	.word	32
+	.word	-1
+int_const22:
+	.word	2
+	.word	4
+	.word	Int_dispTab
+	.word	23
+	.word	-1
+int_const21:
+	.word	2
+	.word	4
+	.word	Int_dispTab
+	.word	1
+	.word	-1
+int_const20:
+	.word	2
+	.word	4
+	.word	Int_dispTab
+	.word	19
+	.word	-1
+int_const19:
+	.word	2
+	.word	4
+	.word	Int_dispTab
+	.word	26
+	.word	-1
+int_const18:
+	.word	2
+	.word	4
+	.word	Int_dispTab
+	.word	20
+	.word	-1
+int_const17:
+	.word	2
+	.word	4
+	.word	Int_dispTab
+	.word	16
+	.word	-1
+int_const16:
+	.word	2
+	.word	4
+	.word	Int_dispTab
+	.word	21
+	.word	-1
+int_const15:
+	.word	2
+	.word	4
+	.word	Int_dispTab
+	.word	24
+	.word	-1
+int_const14:
+	.word	2
+	.word	4
+	.word	Int_dispTab
+	.word	41
+	.word	-1
+int_const13:
+	.word	2
+	.word	4
+	.word	Int_dispTab
+	.word	31
+	.word	-1
+int_const12:
+	.word	2
+	.word	4
+	.word	Int_dispTab
+	.word	10
+	.word	-1
+int_const11:
+	.word	2
+	.word	4
+	.word	Int_dispTab
+	.word	2
+	.word	-1
+int_const10:
+	.word	2
+	.word	4
+	.word	Int_dispTab
+	.word	3
+	.word	-1
+int_const9:
+	.word	2
+	.word	4
+	.word	Int_dispTab
+	.word	6
+	.word	-1
+int_const8:
+	.word	2
+	.word	4
+	.word	Int_dispTab
+	.word	9
+	.word	-1
+int_const7:
+	.word	2
+	.word	4
+	.word	Int_dispTab
+	.word	5
+	.word	-1
+int_const6:
+	.word	2
+	.word	4
+	.word	Int_dispTab
+	.word	4
+	.word	-1
+int_const5:
+	.word	2
+	.word	4
+	.word	Int_dispTab
+	.word	13
+	.word	-1
+int_const4:
+	.word	2
+	.word	4
+	.word	Int_dispTab
+	.word	15
+	.word	-1
+int_const3:
+	.word	2
+	.word	4
+	.word	Int_dispTab
+	.word	22
+	.word	-1
+int_const2:
+	.word	2
+	.word	4
+	.word	Int_dispTab
+	.word	25
+	.word	-1
+int_const1:
+	.word	2
+	.word	4
+	.word	Int_dispTab
+	.word	0
+	.word	-1
+int_const0:
+	.word	2
+	.word	4
+	.word	Int_dispTab
+	.word	100
+	.word	-1
+bool_const0:
+	.word	3
+	.word	4
+	.word	Bool_dispTab
+	.word	0
+	.word	-1
+bool_const1:
+	.word	3
+	.word	4
+	.word	Bool_dispTab
+	.word	1
+# 4. 生成类名表
+# Generating class name table
+class_nameTab:
+
+	.word	str_const16
+	.word	str_const26
+	.word	str_const27
+	.word	str_const28
+	.word	str_const29
+	.word	str_const30
+	.word	str_const31
+	.word	str_const32
+# 5. 生成类对象表
+# Generating class object table
+class_objTab:
+	.word	Object_protObj
+	.word	Object_init
+	.word	IO_protObj
+	.word	IO_init
+	.word	Int_protObj
+	.word	Int_init
+	.word	Bool_protObj
+	.word	Bool_init
+	.word	String_protObj
+	.word	String_init
+	.word	StackNode_protObj
+	.word	StackNode_init
+	.word	Stack_protObj
+	.word	Stack_init
+	.word	Main_protObj
+	.word	Main_init
+# 6. 生成原型对象
+# Generating prototype objects
+# DEBUG: Class order in protObjs:
+#   0: Object
+#   1: IO
+#   2: Int
+#   3: Bool
+#   4: String
+#   5: StackNode
+#   6: Stack
+#   7: Main
+
+# ========== DEBUG for Object ==========
+# Class: Object (index 0)
+# Is basic class: YES
+# Features list:
+#   Method: abort
+#   Method: type_name
+#   Method: copy
+# Total attributes found: 0
+	.word	-1
+Object_protObj:
+	.word	0
+	.word	3
+	.word	Object_dispTab
+# ========== END DEBUG for Object ==========
+
+# ========== DEBUG for IO ==========
+# Class: IO (index 1)
+# Is basic class: YES
+# Features list:
+#   Method: out_string
+#   Method: out_int
+#   Method: in_string
+#   Method: in_int
+# Total attributes found: 0
+	.word	-1
+IO_protObj:
+	.word	1
+	.word	3
+	.word	IO_dispTab
+# ========== END DEBUG for IO ==========
+
+# ========== DEBUG for Int ==========
+# Class: Int (index 2)
+# Is basic class: YES
+# Features list:
+#   Attribute: _val : _prim_slot
+# Total attributes found: 1
+	.word	-1
+Int_protObj:
+	.word	2
+# Basic class size: 4
+	.word	4
+	.word	Int_dispTab
+	.word	0
+# ========== END DEBUG for Int ==========
+
+# ========== DEBUG for Bool ==========
+# Class: Bool (index 3)
+# Is basic class: YES
+# Features list:
+#   Attribute: _val : _prim_slot
+# Total attributes found: 1
+	.word	-1
+Bool_protObj:
+	.word	3
+# Basic class size: 4
+	.word	4
+	.word	Bool_dispTab
+	.word	0
+# ========== END DEBUG for Bool ==========
+
+# ========== DEBUG for String ==========
+# Class: String (index 4)
+# Is basic class: YES
+# Features list:
+#   Attribute: _val : Int
+#   Attribute: _str_field : _prim_slot
+#   Method: length
+#   Method: concat
+#   Method: substr
+# Total attributes found: 2
+	.word	-1
+String_protObj:
+	.word	4
+# Basic class size: 4
+	.word	4
+	.word	String_dispTab
+	.word	0
+# ========== END DEBUG for String ==========
+
+# ========== DEBUG for StackNode ==========
+# Class: StackNode (index 5)
+# Is basic class: NO
+# Features list:
+#   Attribute: item : Object
+#   Attribute: next : StackNode
+#   Method: init
+#   Method: getItem
+#   Method: getNext
+# Total attributes found: 2
+	.word	-1
+StackNode_protObj:
+	.word	5
+# MANUAL FIX: Setting StackNode size to 5 (has item, next attributes)
+	.word	5
+	.word	StackNode_dispTab
+	.word	0
+	.word	0
+# Added item and next attributes (both 0)
+# ========== END DEBUG for StackNode ==========
+
+# ========== DEBUG for Stack ==========
+# Class: Stack (index 6)
+# Is basic class: NO
+# Features list:
+#   Attribute: top : StackNode
+#   Method: isEmpty
+#   Method: push
+#   Method: peek
+#   Method: pop
+#   Method: print
+# Total attributes found: 1
+	.word	-1
+Stack_protObj:
+	.word	6
+# MANUAL FIX: Setting Stack size to 4 (has top attribute)
+	.word	4
+	.word	Stack_dispTab
+	.word	0
+# Added top attribute (0)
+# ========== END DEBUG for Stack ==========
+
+# ========== DEBUG for Main ==========
+# Class: Main (index 7)
+# Is basic class: NO
+# Features list:
+#   Method: main
+# Total attributes found: 0
+	.word	-1
+Main_protObj:
+	.word	7
+	.word	3
+	.word	Main_dispTab
+# ========== END DEBUG for Main ==========
+
+# void constant object (for expressions that return void)
+void_const0:
+	.word	-1
+	.word	0
+	.word	3
+	.word	Object_dispTab
+
+# 7. 生成分发表
+# Generating dispatch tables
+# DEBUG: Class order in protObjs:
+#   0: Object
+#   1: IO
+#   2: Int
+#   3: Bool
+#   4: String
+#   5: StackNode
+#   6: Stack
+#   7: Main
+Object_dispTab:
+	.word	Object.abort
+	.word	Object.type_name
+	.word	Object.copy
+
+IO_dispTab:
+	.word	Object.abort
+	.word	Object.type_name
+	.word	Object.copy
+	.word	IO.out_string
+	.word	IO.out_int
+	.word	IO.in_string
+	.word	IO.in_int
+
+Int_dispTab:
+	.word	Object.abort
+	.word	Object.type_name
+	.word	Object.copy
+
+Bool_dispTab:
+	.word	Object.abort
+	.word	Object.type_name
+	.word	Object.copy
+
+String_dispTab:
+	.word	Object.abort
+	.word	Object.type_name
+	.word	Object.copy
+	.word	String.length
+	.word	String.concat
+	.word	String.substr
+
+StackNode_dispTab:
+	.word	Object.abort
+	.word	Object.type_name
+	.word	Object.copy
+	.word	StackNode.init
+# Added method init to StackNode_dispTab
+	.word	StackNode.getItem
+# Added method getItem to StackNode_dispTab
+	.word	StackNode.getNext
+# Added method getNext to StackNode_dispTab
+
+Stack_dispTab:
+	.word	Object.abort
+	.word	Object.type_name
+	.word	Object.copy
+	.word	IO.out_string
+	.word	IO.out_int
+	.word	IO.in_string
+	.word	IO.in_int
+	.word	Stack.isEmpty
+# Added method isEmpty to Stack_dispTab
+	.word	Stack.push
+# Added method push to Stack_dispTab
+	.word	Stack.peek
+# Added method peek to Stack_dispTab
+	.word	Stack.pop
+# Added method pop to Stack_dispTab
+	.word	Stack.print
+# Added method print to Stack_dispTab
+
+Main_dispTab:
+	.word	Object.abort
+	.word	Object.type_name
+	.word	Object.copy
+	.word	IO.out_string
+	.word	IO.out_int
+	.word	IO.in_string
+	.word	IO.in_int
+# No user-defined methods for Main
+
+# 8. 生成全局文本段
+	.text
+	.globl	Main_init
+	.globl	Int_init
+	.globl	String_init
+	.globl	Bool_init
+	.globl	Main.main
+	.globl	Object.abort
+	.globl	Object.type_name
+	.globl	Object.copy
+	.globl	IO.out_string
+	.globl	IO.out_int
+	.globl	IO.in_string
+	.globl	IO.in_int
+	.globl	String.length
+	.globl	String.concat
+	.globl	String.substr
+# 9. 生成类初始化方法
+# Generating class initialization methods
+Object_init:
+	addiu	$sp $sp -12
+	sw	$fp 12($sp)
+	sw	$s0 8($sp)
+	sw	$ra 4($sp)
+	addiu	$fp $sp 4
+	move	$s0 $a0
+	move	$a0 $s0
+	lw	$fp 12($sp)
+	lw	$s0 8($sp)
+	lw	$ra 4($sp)
+	addiu	$sp $sp 12
+	jr	$ra	
+
+IO_init:
+	addiu	$sp $sp -12
+	sw	$fp 12($sp)
+	sw	$s0 8($sp)
+	sw	$ra 4($sp)
+	addiu	$fp $sp 4
+	move	$s0 $a0
+	# Call parent init: Object
+	jal Object_init
+	move	$a0 $s0
+	lw	$fp 12($sp)
+	lw	$s0 8($sp)
+	lw	$ra 4($sp)
+	addiu	$sp $sp 12
+	jr	$ra	
+
+Int_init:
+	addiu	$sp $sp -12
+	sw	$fp 12($sp)
+	sw	$s0 8($sp)
+	sw	$ra 4($sp)
+	addiu	$fp $sp 4
+	move	$s0 $a0
+	# Call parent init: Object
+	jal Object_init
+	# Default init attribute: _val
+	move	$a0 $s0
+	lw	$fp 12($sp)
+	lw	$s0 8($sp)
+	lw	$ra 4($sp)
+	addiu	$sp $sp 12
+	jr	$ra	
+
+Bool_init:
+	addiu	$sp $sp -12
+	sw	$fp 12($sp)
+	sw	$s0 8($sp)
+	sw	$ra 4($sp)
+	addiu	$fp $sp 4
+	move	$s0 $a0
+	# Call parent init: Object
+	jal Object_init
+	# Default init attribute: _val
+	move	$a0 $s0
+	lw	$fp 12($sp)
+	lw	$s0 8($sp)
+	lw	$ra 4($sp)
+	addiu	$sp $sp 12
+	jr	$ra	
+
+String_init:
+	addiu	$sp $sp -12
+	sw	$fp 12($sp)
+	sw	$s0 8($sp)
+	sw	$ra 4($sp)
+	addiu	$fp $sp 4
+	move	$s0 $a0
+	# Call parent init: Object
+	jal Object_init
+	# Default init attribute: _val
+	la	$a0 int_const1
+	sw	$a0 12($s0)
+	# Default init attribute: _str_field
+	move	$a0 $s0
+	lw	$fp 12($sp)
+	lw	$s0 8($sp)
+	lw	$ra 4($sp)
+	addiu	$sp $sp 12
+	jr	$ra	
+
+StackNode_init:
+	addiu	$sp $sp -12
+	sw	$fp 12($sp)
+	sw	$s0 8($sp)
+	sw	$ra 4($sp)
+	addiu	$fp $sp 4
+	move	$s0 $a0
+	# Call parent init: Object
+	jal Object_init
+	# Default init attribute: item
+	# Default init attribute: next
+	move	$a0 $s0
+	lw	$fp 12($sp)
+	lw	$s0 8($sp)
+	lw	$ra 4($sp)
+	addiu	$sp $sp 12
+	jr	$ra	
+
+Stack_init:
+	addiu	$sp $sp -12
+	sw	$fp 12($sp)
+	sw	$s0 8($sp)
+	sw	$ra 4($sp)
+	addiu	$fp $sp 4
+	move	$s0 $a0
+	# Call parent init: IO
+	jal IO_init
+	# SPECIAL FIX: Initialize Stack.top to 0 (null)
+	li $t1, 0
+	sw $t1, 12($s0)
+	# End of special fix for Stack
+	# Default init attribute: top
+	move	$a0 $s0
+	lw	$fp 12($sp)
+	lw	$s0 8($sp)
+	lw	$ra 4($sp)
+	addiu	$sp $sp 12
+	jr	$ra	
+
+Main_init:
+	addiu	$sp $sp -12
+	sw	$fp 12($sp)
+	sw	$s0 8($sp)
+	sw	$ra 4($sp)
+	addiu	$fp $sp 4
+	move	$s0 $a0
+	# Call parent init: IO
+	jal IO_init
+	move	$a0 $s0
+	lw	$fp 12($sp)
+	lw	$s0 8($sp)
+	lw	$ra 4($sp)
+	addiu	$sp $sp 12
+	jr	$ra	
+
+# 10. 生成类方法
+
+# ========== 开始生成类方法 ==========
+
+# Main.main method
+Main.main:
+	# begin prologue
+	addiu $sp, $sp, -12
+	sw $fp, 12($sp)
+	sw $s0, 8($sp)
+	sw $ra, 4($sp)
+	addiu $fp, $sp, 4
+	move $s0, $a0
+	# end prologue
+
+	# generating method body
+# let expression: my_stack : Stack
+# new expression for type: Stack
+# new static type
+	la	$a0 Stack_protObj
+	jal	Object.copy
+	jal	Stack_init
+# new expression complete
+# Initial value computed for my_stack
+	sw	$a0 0($sp)
+	addiu	$sp $sp -4
+# Added variable my_stack to environment
+# Block expression
+# Dynamic dispatch: out_string
+
+# ============================================
+# 🚨 DISPATCH_DEBUG_START
+# Method name: out_string
+# Receiver expr type: SELF_TYPE
+# Number of arguments: 1
+# 🚨 DISPATCH_DEBUG_END
+# ============================================
+
+	la	$a0 str_const8
+	bne	$a0 $zero label0
+	la	$a0 str_const0
+	li	$t1 1
+	jal	_dispatch_abort
+label0:
+	sw	$a0 0($sp)
+	addiu	$sp $sp -4
+	lw	$t1 12($a0)
+	lw	$t1 12($t1)
+	addiu	$a0 $a0 16
+	# System call: print string
+	li $v0 4
+	syscall
+	addiu	$sp $sp 4
+	la	$a0 void_const0
+# End of inline out_string
+# Dynamic dispatch: out_string
+
+# ============================================
+# 🚨 DISPATCH_DEBUG_START
+# Method name: out_string
+# Receiver expr type: SELF_TYPE
+# Number of arguments: 1
+# 🚨 DISPATCH_DEBUG_END
+# ============================================
+
+	la	$a0 str_const9
+	bne	$a0 $zero label1
+	la	$a0 str_const0
+	li	$t1 1
+	jal	_dispatch_abort
+label1:
+	sw	$a0 0($sp)
+	addiu	$sp $sp -4
+	lw	$t1 12($a0)
+	lw	$t1 12($t1)
+	addiu	$a0 $a0 16
+	# System call: print string
+	li $v0 4
+	syscall
+	addiu	$sp $sp 4
+	la	$a0 void_const0
+# End of inline out_string
+# Dynamic dispatch: isEmpty
+
+# ============================================
+# 🚨 DISPATCH_DEBUG_START
+# Method name: isEmpty
+# Receiver expr type: Stack
+# Number of arguments: 0
+# 🚨 DISPATCH_DEBUG_END
+# ============================================
+
+# Number of arguments: 0
+# Evaluating receiver expression
+# DEBUG object_class::code: name='my_stack'
+	lw	$a0 4($sp)
+	bne	$a0 $zero label4
+	la	$a0 str_const0
+	li	$t1 1
+	jal	_dispatch_abort
+label4:
+	lw	$t1 8($a0)
+# Calculating offset for method: isEmpty
+# User-defined method: isEmpty
+# Found method offset via CgenNode: 7
+# Loading method from dispatch table at offset 7 (byte offset 28)
+# DEBUG: method_offset = 7, byte offset = 28
+	lw	$t1 28($t1)
+	jalr		$t1
+# Method call completed
+# End of dynamic dispatch
+	lw	$t1 12($a0)
+	beq	$t1 $zero label2
+# Dynamic dispatch: out_string
+
+# ============================================
+# 🚨 DISPATCH_DEBUG_START
+# Method name: out_string
+# Receiver expr type: SELF_TYPE
+# Number of arguments: 1
+# 🚨 DISPATCH_DEBUG_END
+# ============================================
+
+	la	$a0 str_const10
+	bne	$a0 $zero label5
+	la	$a0 str_const0
+	li	$t1 1
+	jal	_dispatch_abort
+label5:
+	sw	$a0 0($sp)
+	addiu	$sp $sp -4
+	lw	$t1 12($a0)
+	lw	$t1 12($t1)
+	addiu	$a0 $a0 16
+	# System call: print string
+	li $v0 4
+	syscall
+	addiu	$sp $sp 4
+	la	$a0 void_const0
+# End of inline out_string
+	b	label3
+label2:
+# Dynamic dispatch: out_string
+
+# ============================================
+# 🚨 DISPATCH_DEBUG_START
+# Method name: out_string
+# Receiver expr type: SELF_TYPE
+# Number of arguments: 1
+# 🚨 DISPATCH_DEBUG_END
+# ============================================
+
+	la	$a0 str_const11
+	bne	$a0 $zero label6
+	la	$a0 str_const0
+	li	$t1 1
+	jal	_dispatch_abort
+label6:
+	sw	$a0 0($sp)
+	addiu	$sp $sp -4
+	lw	$t1 12($a0)
+	lw	$t1 12($t1)
+	addiu	$a0 $a0 16
+	# System call: print string
+	li $v0 4
+	syscall
+	addiu	$sp $sp 4
+	la	$a0 void_const0
+# End of inline out_string
+label3:
+# Dynamic dispatch: print
+
+# ============================================
+# 🚨 DISPATCH_DEBUG_START
+# Method name: print
+# Receiver expr type: Stack
+# Number of arguments: 0
+# 🚨 DISPATCH_DEBUG_END
+# ============================================
+
+# Number of arguments: 0
+# Evaluating receiver expression
+# DEBUG object_class::code: name='my_stack'
+	lw	$a0 4($sp)
+	bne	$a0 $zero label7
+	la	$a0 str_const0
+	li	$t1 1
+	jal	_dispatch_abort
+label7:
+	lw	$t1 8($a0)
+# Calculating offset for method: print
+# User-defined method: print
+# Found method offset via CgenNode: 11
+# Loading method from dispatch table at offset 11 (byte offset 44)
+# DEBUG: method_offset = 11, byte offset = 44
+	lw	$t1 44($t1)
+	jalr		$t1
+# Method call completed
+# End of dynamic dispatch
+# Dynamic dispatch: out_string
+
+# ============================================
+# 🚨 DISPATCH_DEBUG_START
+# Method name: out_string
+# Receiver expr type: SELF_TYPE
+# Number of arguments: 1
+# 🚨 DISPATCH_DEBUG_END
+# ============================================
+
+	la	$a0 str_const5
+	bne	$a0 $zero label8
+	la	$a0 str_const0
+	li	$t1 1
+	jal	_dispatch_abort
+label8:
+	sw	$a0 0($sp)
+	addiu	$sp $sp -4
+	lw	$t1 12($a0)
+	lw	$t1 12($t1)
+	addiu	$a0 $a0 16
+	# System call: print string
+	li $v0 4
+	syscall
+	addiu	$sp $sp 4
+	la	$a0 void_const0
+# End of inline out_string
+# Dynamic dispatch: out_string
+
+# ============================================
+# 🚨 DISPATCH_DEBUG_START
+# Method name: out_string
+# Receiver expr type: SELF_TYPE
+# Number of arguments: 1
+# 🚨 DISPATCH_DEBUG_END
+# ============================================
+
+	la	$a0 str_const12
+	bne	$a0 $zero label9
+	la	$a0 str_const0
+	li	$t1 1
+	jal	_dispatch_abort
+label9:
+	sw	$a0 0($sp)
+	addiu	$sp $sp -4
+	lw	$t1 12($a0)
+	lw	$t1 12($t1)
+	addiu	$a0 $a0 16
+	# System call: print string
+	li $v0 4
+	syscall
+	addiu	$sp $sp 4
+	la	$a0 void_const0
+# End of inline out_string
+# Dynamic dispatch: push
+
+# ============================================
+# 🚨 DISPATCH_DEBUG_START
+# Method name: push
+# Receiver expr type: Stack
+# Number of arguments: 1
+# 🚨 DISPATCH_DEBUG_END
+# ============================================
+
+# Number of arguments: 1
+# Evaluating argument 1
+	la	$a0 str_const13
+	sw	$a0 0($sp)
+	addiu	$sp $sp -4
+# Evaluating receiver expression
+# DEBUG object_class::code: name='my_stack'
+	lw	$a0 4($sp)
+	bne	$a0 $zero label10
+	la	$a0 str_const0
+	li	$t1 1
+	jal	_dispatch_abort
+label10:
+	lw	$t1 8($a0)
+# Calculating offset for method: push
+# User-defined method: push
+# Found method offset via CgenNode: 8
+# Loading method from dispatch table at offset 8 (byte offset 32)
+# DEBUG: method_offset = 8, byte offset = 32
+	lw	$t1 32($t1)
+	jalr		$t1
+# Method call completed
+	addiu	$sp $sp 4
+# End of dynamic dispatch
+# Dynamic dispatch: push
+
+# ============================================
+# 🚨 DISPATCH_DEBUG_START
+# Method name: push
+# Receiver expr type: Stack
+# Number of arguments: 1
+# 🚨 DISPATCH_DEBUG_END
+# ============================================
+
+# Number of arguments: 1
+# Evaluating argument 1
+# Int constant: 100
+	la	$a0 int_const0
+	sw	$a0 0($sp)
+	addiu	$sp $sp -4
+# Evaluating receiver expression
+# DEBUG object_class::code: name='my_stack'
+	lw	$a0 4($sp)
+	bne	$a0 $zero label11
+	la	$a0 str_const0
+	li	$t1 1
+	jal	_dispatch_abort
+label11:
+	lw	$t1 8($a0)
+# Calculating offset for method: push
+# User-defined method: push
+# Found method offset via CgenNode: 8
+# Loading method from dispatch table at offset 8 (byte offset 32)
+# DEBUG: method_offset = 8, byte offset = 32
+	lw	$t1 32($t1)
+	jalr		$t1
+# Method call completed
+	addiu	$sp $sp 4
+# End of dynamic dispatch
+# Dynamic dispatch: push
+
+# ============================================
+# 🚨 DISPATCH_DEBUG_START
+# Method name: push
+# Receiver expr type: Stack
+# Number of arguments: 1
+# 🚨 DISPATCH_DEBUG_END
+# ============================================
+
+# Number of arguments: 1
+# Evaluating argument 1
+	la	$a0 str_const14
+	sw	$a0 0($sp)
+	addiu	$sp $sp -4
+# Evaluating receiver expression
+# DEBUG object_class::code: name='my_stack'
+	lw	$a0 4($sp)
+	bne	$a0 $zero label12
+	la	$a0 str_const0
+	li	$t1 1
+	jal	_dispatch_abort
+label12:
+	lw	$t1 8($a0)
+# Calculating offset for method: push
+# User-defined method: push
+# Found method offset via CgenNode: 8
+# Loading method from dispatch table at offset 8 (byte offset 32)
+# DEBUG: method_offset = 8, byte offset = 32
+	lw	$t1 32($t1)
+	jalr		$t1
+# Method call completed
+	addiu	$sp $sp 4
+# End of dynamic dispatch
+# Dynamic dispatch: print
+
+# ============================================
+# 🚨 DISPATCH_DEBUG_START
+# Method name: print
+# Receiver expr type: Stack
+# Number of arguments: 0
+# 🚨 DISPATCH_DEBUG_END
+# ============================================
+
+# Number of arguments: 0
+# Evaluating receiver expression
+# DEBUG object_class::code: name='my_stack'
+	lw	$a0 4($sp)
+	bne	$a0 $zero label13
+	la	$a0 str_const0
+	li	$t1 1
+	jal	_dispatch_abort
+label13:
+	lw	$t1 8($a0)
+# Calculating offset for method: print
+# User-defined method: print
+# Found method offset via CgenNode: 11
+# Loading method from dispatch table at offset 11 (byte offset 44)
+# DEBUG: method_offset = 11, byte offset = 44
+	lw	$t1 44($t1)
+	jalr		$t1
+# Method call completed
+# End of dynamic dispatch
+# Dynamic dispatch: out_string
+
+# ============================================
+# 🚨 DISPATCH_DEBUG_START
+# Method name: out_string
+# Receiver expr type: SELF_TYPE
+# Number of arguments: 1
+# 🚨 DISPATCH_DEBUG_END
+# ============================================
+
+	la	$a0 str_const5
+	bne	$a0 $zero label14
+	la	$a0 str_const0
+	li	$t1 1
+	jal	_dispatch_abort
+label14:
+	sw	$a0 0($sp)
+	addiu	$sp $sp -4
+	lw	$t1 12($a0)
+	lw	$t1 12($t1)
+	addiu	$a0 $a0 16
+	# System call: print string
+	li $v0 4
+	syscall
+	addiu	$sp $sp 4
+	la	$a0 void_const0
+# End of inline out_string
+# Dynamic dispatch: out_string
+
+# ============================================
+# 🚨 DISPATCH_DEBUG_START
+# Method name: out_string
+# Receiver expr type: SELF_TYPE
+# Number of arguments: 1
+# 🚨 DISPATCH_DEBUG_END
+# ============================================
+
+	la	$a0 str_const15
+	bne	$a0 $zero label15
+	la	$a0 str_const0
+	li	$t1 1
+	jal	_dispatch_abort
+label15:
+	sw	$a0 0($sp)
+	addiu	$sp $sp -4
+	lw	$t1 12($a0)
+	lw	$t1 12($t1)
+	addiu	$a0 $a0 16
+	# System call: print string
+	li $v0 4
+	syscall
+	addiu	$sp $sp 4
+	la	$a0 void_const0
+# End of inline out_string
+# case expression (typcase)
+# Dynamic dispatch: peek
+
+# ============================================
+# 🚨 DISPATCH_DEBUG_START
+# Method name: peek
+# Receiver expr type: Stack
+# Number of arguments: 0
+# 🚨 DISPATCH_DEBUG_END
+# ============================================
+
+# Number of arguments: 0
+# Evaluating receiver expression
+# DEBUG object_class::code: name='my_stack'
+	lw	$a0 4($sp)
+	bne	$a0 $zero label16
+	la	$a0 str_const0
+	li	$t1 1
+	jal	_dispatch_abort
+label16:
+	lw	$t1 8($a0)
+# Calculating offset for method: peek
+# User-defined method: peek
+# Found method offset via CgenNode: 9
+# Loading method from dispatch table at offset 9 (byte offset 36)
+# DEBUG: method_offset = 9, byte offset = 36
+	lw	$t1 36($t1)
+	jalr		$t1
+# Method call completed
+# End of dynamic dispatch
+	bne	$a0 $zero label17
+	la	$a0 str_const0
+	li	$t1 1
+	jal	_case_abort
+label17:
+	lw	$t1 0($a0)
+# Case branch 0: s : String
+	li	$t2 0
+	bne	$t1 $t2 label19
+	sw	$a0 0($sp)
+	addiu	$sp $sp -4
+# Dynamic dispatch: out_string
+
+# ============================================
+# 🚨 DISPATCH_DEBUG_START
+# Method name: out_string
+# Receiver expr type: SELF_TYPE
+# Number of arguments: 1
+# 🚨 DISPATCH_DEBUG_END
+# ============================================
+
+# DEBUG object_class::code: name='s'
+	lw	$a0 4($sp)
+	bne	$a0 $zero label20
+	la	$a0 str_const0
+	li	$t1 1
+	jal	_dispatch_abort
+label20:
+	sw	$a0 0($sp)
+	addiu	$sp $sp -4
+	lw	$t1 12($a0)
+	lw	$t1 12($t1)
+	addiu	$a0 $a0 16
+	# System call: print string
+	li $v0 4
+	syscall
+	addiu	$sp $sp 4
+	la	$a0 void_const0
+# End of inline out_string
+	addiu	$sp $sp 4
+	b	label18
+label19:
+# Case branch 1: i : Int
+	li	$t2 0
+	bne	$t1 $t2 label21
+	sw	$a0 0($sp)
+	addiu	$sp $sp -4
+# Dynamic dispatch: out_int
+
+# ============================================
+# 🚨 DISPATCH_DEBUG_START
+# Method name: out_int
+# Receiver expr type: SELF_TYPE
+# Number of arguments: 1
+# 🚨 DISPATCH_DEBUG_END
+# ============================================
+
+# DEBUG object_class::code: name='i'
+	lw	$a0 4($sp)
+	bne	$a0 $zero label22
+	la	$a0 str_const0
+	li	$t1 1
+	jal	_dispatch_abort
+label22:
+	lw	$t1 12($a0)
+	# System call: print integer
+	move $a0 $t1
+	li $v0 1
+	syscall
+	la	$a0 void_const0
+# End of inline out_int
+	addiu	$sp $sp 4
+	b	label18
+label21:
+# Case branch 2: o : Object
+	sw	$a0 0($sp)
+	addiu	$sp $sp -4
+# Dynamic dispatch: out_string
+
+# ============================================
+# 🚨 DISPATCH_DEBUG_START
+# Method name: out_string
+# Receiver expr type: SELF_TYPE
+# Number of arguments: 1
+# 🚨 DISPATCH_DEBUG_END
+# ============================================
+
+	la	$a0 str_const16
+	bne	$a0 $zero label23
+	la	$a0 str_const0
+	li	$t1 1
+	jal	_dispatch_abort
+label23:
+	sw	$a0 0($sp)
+	addiu	$sp $sp -4
+	lw	$t1 12($a0)
+	lw	$t1 12($t1)
+	addiu	$a0 $a0 16
+	# System call: print string
+	li $v0 4
+	syscall
+	addiu	$sp $sp 4
+	la	$a0 void_const0
+# End of inline out_string
+	addiu	$sp $sp 4
+label18:
+# case expression complete
+# Dynamic dispatch: out_string
+
+# ============================================
+# 🚨 DISPATCH_DEBUG_START
+# Method name: out_string
+# Receiver expr type: SELF_TYPE
+# Number of arguments: 1
+# 🚨 DISPATCH_DEBUG_END
+# ============================================
+
+	la	$a0 str_const17
+	bne	$a0 $zero label24
+	la	$a0 str_const0
+	li	$t1 1
+	jal	_dispatch_abort
+label24:
+	sw	$a0 0($sp)
+	addiu	$sp $sp -4
+	lw	$t1 12($a0)
+	lw	$t1 12($t1)
+	addiu	$a0 $a0 16
+	# System call: print string
+	li $v0 4
+	syscall
+	addiu	$sp $sp 4
+	la	$a0 void_const0
+# End of inline out_string
+# Dynamic dispatch: out_string
+
+# ============================================
+# 🚨 DISPATCH_DEBUG_START
+# Method name: out_string
+# Receiver expr type: SELF_TYPE
+# Number of arguments: 1
+# 🚨 DISPATCH_DEBUG_END
+# ============================================
+
+	la	$a0 str_const18
+	bne	$a0 $zero label25
+	la	$a0 str_const0
+	li	$t1 1
+	jal	_dispatch_abort
+label25:
+	sw	$a0 0($sp)
+	addiu	$sp $sp -4
+	lw	$t1 12($a0)
+	lw	$t1 12($t1)
+	addiu	$a0 $a0 16
+	# System call: print string
+	li $v0 4
+	syscall
+	addiu	$sp $sp 4
+	la	$a0 void_const0
+# End of inline out_string
+# Dynamic dispatch: pop
+
+# ============================================
+# 🚨 DISPATCH_DEBUG_START
+# Method name: pop
+# Receiver expr type: Stack
+# Number of arguments: 0
+# 🚨 DISPATCH_DEBUG_END
+# ============================================
+
+# Number of arguments: 0
+# Evaluating receiver expression
+# DEBUG object_class::code: name='my_stack'
+	lw	$a0 4($sp)
+	bne	$a0 $zero label26
+	la	$a0 str_const0
+	li	$t1 1
+	jal	_dispatch_abort
+label26:
+	lw	$t1 8($a0)
+# Calculating offset for method: pop
+# User-defined method: pop
+# Found method offset via CgenNode: 10
+# Loading method from dispatch table at offset 10 (byte offset 40)
+# DEBUG: method_offset = 10, byte offset = 40
+	lw	$t1 40($t1)
+	jalr		$t1
+# Method call completed
+# End of dynamic dispatch
+# Dynamic dispatch: print
+
+# ============================================
+# 🚨 DISPATCH_DEBUG_START
+# Method name: print
+# Receiver expr type: Stack
+# Number of arguments: 0
+# 🚨 DISPATCH_DEBUG_END
+# ============================================
+
+# Number of arguments: 0
+# Evaluating receiver expression
+# DEBUG object_class::code: name='my_stack'
+	lw	$a0 4($sp)
+	bne	$a0 $zero label27
+	la	$a0 str_const0
+	li	$t1 1
+	jal	_dispatch_abort
+label27:
+	lw	$t1 8($a0)
+# Calculating offset for method: print
+# User-defined method: print
+# Found method offset via CgenNode: 11
+# Loading method from dispatch table at offset 11 (byte offset 44)
+# DEBUG: method_offset = 11, byte offset = 44
+	lw	$t1 44($t1)
+	jalr		$t1
+# Method call completed
+# End of dynamic dispatch
+# Dynamic dispatch: out_string
+
+# ============================================
+# 🚨 DISPATCH_DEBUG_START
+# Method name: out_string
+# Receiver expr type: SELF_TYPE
+# Number of arguments: 1
+# 🚨 DISPATCH_DEBUG_END
+# ============================================
+
+	la	$a0 str_const5
+	bne	$a0 $zero label28
+	la	$a0 str_const0
+	li	$t1 1
+	jal	_dispatch_abort
+label28:
+	sw	$a0 0($sp)
+	addiu	$sp $sp -4
+	lw	$t1 12($a0)
+	lw	$t1 12($t1)
+	addiu	$a0 $a0 16
+	# System call: print string
+	li $v0 4
+	syscall
+	addiu	$sp $sp 4
+	la	$a0 void_const0
+# End of inline out_string
+# Dynamic dispatch: out_string
+
+# ============================================
+# 🚨 DISPATCH_DEBUG_START
+# Method name: out_string
+# Receiver expr type: SELF_TYPE
+# Number of arguments: 1
+# 🚨 DISPATCH_DEBUG_END
+# ============================================
+
+	la	$a0 str_const9
+	bne	$a0 $zero label29
+	la	$a0 str_const0
+	li	$t1 1
+	jal	_dispatch_abort
+label29:
+	sw	$a0 0($sp)
+	addiu	$sp $sp -4
+	lw	$t1 12($a0)
+	lw	$t1 12($t1)
+	addiu	$a0 $a0 16
+	# System call: print string
+	li $v0 4
+	syscall
+	addiu	$sp $sp 4
+	la	$a0 void_const0
+# End of inline out_string
+# Dynamic dispatch: isEmpty
+
+# ============================================
+# 🚨 DISPATCH_DEBUG_START
+# Method name: isEmpty
+# Receiver expr type: Stack
+# Number of arguments: 0
+# 🚨 DISPATCH_DEBUG_END
+# ============================================
+
+# Number of arguments: 0
+# Evaluating receiver expression
+# DEBUG object_class::code: name='my_stack'
+	lw	$a0 4($sp)
+	bne	$a0 $zero label32
+	la	$a0 str_const0
+	li	$t1 1
+	jal	_dispatch_abort
+label32:
+	lw	$t1 8($a0)
+# Calculating offset for method: isEmpty
+# User-defined method: isEmpty
+# Found method offset via CgenNode: 7
+# Loading method from dispatch table at offset 7 (byte offset 28)
+# DEBUG: method_offset = 7, byte offset = 28
+	lw	$t1 28($t1)
+	jalr		$t1
+# Method call completed
+# End of dynamic dispatch
+	lw	$t1 12($a0)
+	beq	$t1 $zero label30
+# Dynamic dispatch: out_string
+
+# ============================================
+# 🚨 DISPATCH_DEBUG_START
+# Method name: out_string
+# Receiver expr type: SELF_TYPE
+# Number of arguments: 1
+# 🚨 DISPATCH_DEBUG_END
+# ============================================
+
+	la	$a0 str_const10
+	bne	$a0 $zero label33
+	la	$a0 str_const0
+	li	$t1 1
+	jal	_dispatch_abort
+label33:
+	sw	$a0 0($sp)
+	addiu	$sp $sp -4
+	lw	$t1 12($a0)
+	lw	$t1 12($t1)
+	addiu	$a0 $a0 16
+	# System call: print string
+	li $v0 4
+	syscall
+	addiu	$sp $sp 4
+	la	$a0 void_const0
+# End of inline out_string
+	b	label31
+label30:
+# Dynamic dispatch: out_string
+
+# ============================================
+# 🚨 DISPATCH_DEBUG_START
+# Method name: out_string
+# Receiver expr type: SELF_TYPE
+# Number of arguments: 1
+# 🚨 DISPATCH_DEBUG_END
+# ============================================
+
+	la	$a0 str_const11
+	bne	$a0 $zero label34
+	la	$a0 str_const0
+	li	$t1 1
+	jal	_dispatch_abort
+label34:
+	sw	$a0 0($sp)
+	addiu	$sp $sp -4
+	lw	$t1 12($a0)
+	lw	$t1 12($t1)
+	addiu	$a0 $a0 16
+	# System call: print string
+	li $v0 4
+	syscall
+	addiu	$sp $sp 4
+	la	$a0 void_const0
+# End of inline out_string
+label31:
+# Dynamic dispatch: out_string
+
+# ============================================
+# 🚨 DISPATCH_DEBUG_START
+# Method name: out_string
+# Receiver expr type: SELF_TYPE
+# Number of arguments: 1
+# 🚨 DISPATCH_DEBUG_END
+# ============================================
+
+	la	$a0 str_const5
+	bne	$a0 $zero label35
+	la	$a0 str_const0
+	li	$t1 1
+	jal	_dispatch_abort
+label35:
+	sw	$a0 0($sp)
+	addiu	$sp $sp -4
+	lw	$t1 12($a0)
+	lw	$t1 12($t1)
+	addiu	$a0 $a0 16
+	# System call: print string
+	li $v0 4
+	syscall
+	addiu	$sp $sp 4
+	la	$a0 void_const0
+# End of inline out_string
+# Dynamic dispatch: out_string
+
+# ============================================
+# 🚨 DISPATCH_DEBUG_START
+# Method name: out_string
+# Receiver expr type: SELF_TYPE
+# Number of arguments: 1
+# 🚨 DISPATCH_DEBUG_END
+# ============================================
+
+	la	$a0 str_const19
+	bne	$a0 $zero label36
+	la	$a0 str_const0
+	li	$t1 1
+	jal	_dispatch_abort
+label36:
+	sw	$a0 0($sp)
+	addiu	$sp $sp -4
+	lw	$t1 12($a0)
+	lw	$t1 12($t1)
+	addiu	$a0 $a0 16
+	# System call: print string
+	li $v0 4
+	syscall
+	addiu	$sp $sp 4
+	la	$a0 void_const0
+# End of inline out_string
+# Dynamic dispatch: pop
+
+# ============================================
+# 🚨 DISPATCH_DEBUG_START
+# Method name: pop
+# Receiver expr type: Stack
+# Number of arguments: 0
+# 🚨 DISPATCH_DEBUG_END
+# ============================================
+
+# Number of arguments: 0
+# Evaluating receiver expression
+# DEBUG object_class::code: name='my_stack'
+	lw	$a0 4($sp)
+	bne	$a0 $zero label37
+	la	$a0 str_const0
+	li	$t1 1
+	jal	_dispatch_abort
+label37:
+	lw	$t1 8($a0)
+# Calculating offset for method: pop
+# User-defined method: pop
+# Found method offset via CgenNode: 10
+# Loading method from dispatch table at offset 10 (byte offset 40)
+# DEBUG: method_offset = 10, byte offset = 40
+	lw	$t1 40($t1)
+	jalr		$t1
+# Method call completed
+# End of dynamic dispatch
+# Dynamic dispatch: pop
+
+# ============================================
+# 🚨 DISPATCH_DEBUG_START
+# Method name: pop
+# Receiver expr type: Stack
+# Number of arguments: 0
+# 🚨 DISPATCH_DEBUG_END
+# ============================================
+
+# Number of arguments: 0
+# Evaluating receiver expression
+# DEBUG object_class::code: name='my_stack'
+	lw	$a0 4($sp)
+	bne	$a0 $zero label38
+	la	$a0 str_const0
+	li	$t1 1
+	jal	_dispatch_abort
+label38:
+	lw	$t1 8($a0)
+# Calculating offset for method: pop
+# User-defined method: pop
+# Found method offset via CgenNode: 10
+# Loading method from dispatch table at offset 10 (byte offset 40)
+# DEBUG: method_offset = 10, byte offset = 40
+	lw	$t1 40($t1)
+	jalr		$t1
+# Method call completed
+# End of dynamic dispatch
+# Dynamic dispatch: print
+
+# ============================================
+# 🚨 DISPATCH_DEBUG_START
+# Method name: print
+# Receiver expr type: Stack
+# Number of arguments: 0
+# 🚨 DISPATCH_DEBUG_END
+# ============================================
+
+# Number of arguments: 0
+# Evaluating receiver expression
+# DEBUG object_class::code: name='my_stack'
+	lw	$a0 4($sp)
+	bne	$a0 $zero label39
+	la	$a0 str_const0
+	li	$t1 1
+	jal	_dispatch_abort
+label39:
+	lw	$t1 8($a0)
+# Calculating offset for method: print
+# User-defined method: print
+# Found method offset via CgenNode: 11
+# Loading method from dispatch table at offset 11 (byte offset 44)
+# DEBUG: method_offset = 11, byte offset = 44
+	lw	$t1 44($t1)
+	jalr		$t1
+# Method call completed
+# End of dynamic dispatch
+# Dynamic dispatch: out_string
+
+# ============================================
+# 🚨 DISPATCH_DEBUG_START
+# Method name: out_string
+# Receiver expr type: SELF_TYPE
+# Number of arguments: 1
+# 🚨 DISPATCH_DEBUG_END
+# ============================================
+
+	la	$a0 str_const5
+	bne	$a0 $zero label40
+	la	$a0 str_const0
+	li	$t1 1
+	jal	_dispatch_abort
+label40:
+	sw	$a0 0($sp)
+	addiu	$sp $sp -4
+	lw	$t1 12($a0)
+	lw	$t1 12($t1)
+	addiu	$a0 $a0 16
+	# System call: print string
+	li $v0 4
+	syscall
+	addiu	$sp $sp 4
+	la	$a0 void_const0
+# End of inline out_string
+# Dynamic dispatch: out_string
+
+# ============================================
+# 🚨 DISPATCH_DEBUG_START
+# Method name: out_string
+# Receiver expr type: SELF_TYPE
+# Number of arguments: 1
+# 🚨 DISPATCH_DEBUG_END
+# ============================================
+
+	la	$a0 str_const20
+	bne	$a0 $zero label41
+	la	$a0 str_const0
+	li	$t1 1
+	jal	_dispatch_abort
+label41:
+	sw	$a0 0($sp)
+	addiu	$sp $sp -4
+	lw	$t1 12($a0)
+	lw	$t1 12($t1)
+	addiu	$a0 $a0 16
+	# System call: print string
+	li $v0 4
+	syscall
+	addiu	$sp $sp 4
+	la	$a0 void_const0
+# End of inline out_string
+# Dynamic dispatch: pop
+
+# ============================================
+# 🚨 DISPATCH_DEBUG_START
+# Method name: pop
+# Receiver expr type: Stack
+# Number of arguments: 0
+# 🚨 DISPATCH_DEBUG_END
+# ============================================
+
+# Number of arguments: 0
+# Evaluating receiver expression
+# DEBUG object_class::code: name='my_stack'
+	lw	$a0 4($sp)
+	bne	$a0 $zero label42
+	la	$a0 str_const0
+	li	$t1 1
+	jal	_dispatch_abort
+label42:
+	lw	$t1 8($a0)
+# Calculating offset for method: pop
+# User-defined method: pop
+# Found method offset via CgenNode: 10
+# Loading method from dispatch table at offset 10 (byte offset 40)
+# DEBUG: method_offset = 10, byte offset = 40
+	lw	$t1 40($t1)
+	jalr		$t1
+# Method call completed
+# End of dynamic dispatch
+# Dynamic dispatch: out_string
+
+# ============================================
+# 🚨 DISPATCH_DEBUG_START
+# Method name: out_string
+# Receiver expr type: SELF_TYPE
+# Number of arguments: 1
+# 🚨 DISPATCH_DEBUG_END
+# ============================================
+
+	la	$a0 str_const21
+	bne	$a0 $zero label43
+	la	$a0 str_const0
+	li	$t1 1
+	jal	_dispatch_abort
+label43:
+	sw	$a0 0($sp)
+	addiu	$sp $sp -4
+	lw	$t1 12($a0)
+	lw	$t1 12($t1)
+	addiu	$a0 $a0 16
+	# System call: print string
+	li $v0 4
+	syscall
+	addiu	$sp $sp 4
+	la	$a0 void_const0
+# End of inline out_string
+	addiu	$sp $sp 4
+# let expression complete
+
+	# begin epilogue
+	lw $fp, 12($sp)
+	lw $s0, 8($sp)
+	lw $ra, 4($sp)
+	addiu $sp, $sp, 12
+	jr $ra
+	# end epilogue
+
+# ===== StackNode class methods =====
+
+StackNode.init:
+	addiu $sp, $sp, -12
+	sw $fp, 12($sp)
+	sw $s0, 8($sp)
+	sw $ra, 4($sp)
+	addiu $fp, $sp, 4
+	move $s0, $a0
+	lw $t1, 12($fp)
+	sw $t1, 12($s0)
+	lw $t1, 16($fp)
+	sw $t1, 16($s0)
+	move $a0, $s0
+	lw $fp, 12($sp)
+	lw $s0, 8($sp)
+	lw $ra, 4($sp)
+	addiu $sp, $sp, 12
+	jr $ra
+
+StackNode.getItem:
+	addiu $sp, $sp, -12
+	sw $fp, 12($sp)
+	sw $s0, 8($sp)
+	sw $ra, 4($sp)
+	addiu $fp, $sp, 4
+	move $s0, $a0
+	lw $a0, 12($s0)
+	lw $fp, 12($sp)
+	lw $s0, 8($sp)
+	lw $ra, 4($sp)
+	addiu $sp, $sp, 12
+	jr $ra
+
+StackNode.getNext:
+	addiu $sp, $sp, -12
+	sw $fp, 12($sp)
+	sw $s0, 8($sp)
+	sw $ra, 4($sp)
+	addiu $fp, $sp, 4
+	move $s0, $a0
+	lw $a0, 16($s0)
+	lw $fp, 12($sp)
+	lw $s0, 8($sp)
+	lw $ra, 4($sp)
+	addiu $sp, $sp, 12
+	jr $ra
+
+StackNode.next:
+	addiu $sp, $sp, -12
+	sw $fp, 12($sp)
+	sw $s0, 8($sp)
+	sw $ra, 4($sp)
+	addiu $fp, $sp, 4
+	move $s0, $a0
+	lw $a0, 16($s0)
+	lw $fp, 12($sp)
+	lw $s0, 8($sp)
+	lw $ra, 4($sp)
+	addiu $sp, $sp, 12
+	jr $ra
+
+StackNode.item:
+	addiu $sp, $sp, -12
+	sw $fp, 12($sp)
+	sw $s0, 8($sp)
+	sw $ra, 4($sp)
+	addiu $fp, $sp, 4
+	move $s0, $a0
+	lw $a0, 12($s0)
+	lw $fp, 12($sp)
+	lw $s0, 8($sp)
+	lw $ra, 4($sp)
+	addiu $sp, $sp, 12
+	jr $ra
+
+# ===== Stack class methods =====
+
+Stack.isEmpty:
+	addiu $sp, $sp, -12
+	sw $fp, 12($sp)
+	sw $s0, 8($sp)
+	sw $ra, 4($sp)
+	addiu $fp, $sp, 4
+	move $s0, $a0
+	lw $t1, 12($s0)
+	beq $t1, $zero, stack_is_empty_true
+	la $a0, bool_const0
+	j stack_is_empty_end
+stack_is_empty_true:
+	la $a0, bool_const1
+stack_is_empty_end:
+	lw $fp, 12($sp)
+	lw $s0, 8($sp)
+	lw $ra, 4($sp)
+	addiu $sp, $sp, 12
+	jr $ra
+
+Stack.push:
+	addiu $sp, $sp, -12
+	sw $fp, 12($sp)
+	sw $s0, 8($sp)
+	sw $ra, 4($sp)
+	addiu $fp, $sp, 4
+	move $s0, $a0
+	la $a0, StackNode_protObj
+	jal Object.copy
+	move $t1, $a0
+	lw $a0, 12($fp)
+	sw $a0, 0($sp)
+	addiu $sp, $sp, -4
+	lw $a0, 12($s0)
+	sw $a0, 0($sp)
+	addiu $sp, $sp, -4
+	move $a0, $t1
+	jal StackNode.init
+	addiu $sp, $sp, 8
+	sw $a0, 12($s0)
+	move $a0, $s0
+	lw $fp, 12($sp)
+	lw $s0, 8($sp)
+	lw $ra, 4($sp)
+	addiu $sp, $sp, 12
+	jr $ra
+
+Stack.peek:
+	addiu $sp, $sp, -12
+	sw $fp, 12($sp)
+	sw $s0, 8($sp)
+	sw $ra, 4($sp)
+	addiu $fp, $sp, 4
+	move $s0, $a0
+	lw $t1, 12($s0)
+	bne $t1, $zero, peek_not_empty
+	la $a0, str_const0
+	li $t1, 1
+	jal _dispatch_abort
+peek_not_empty:
+	move $a0, $t1
+	jal StackNode.getItem
+	lw $fp, 12($sp)
+	lw $s0, 8($sp)
+	lw $ra, 4($sp)
+	addiu $sp, $sp, 12
+	jr $ra
+
+Stack.pop:
+	addiu $sp, $sp, -12
+	sw $fp, 12($sp)
+	sw $s0, 8($sp)
+	sw $ra, 4($sp)
+	addiu $fp, $sp, 4
+	move $s0, $a0
+	lw $t1, 12($s0)
+	bne $t1, $zero, pop_not_empty
+	la $a0, str_const0
+	li $t1, 1
+	jal _dispatch_abort
+pop_not_empty:
+	move $a0, $t1
+	jal StackNode.getNext
+	sw $a0, 12($s0)
+	move $a0, $s0
+	lw $fp, 12($sp)
+	lw $s0, 8($sp)
+	lw $ra, 4($sp)
+	addiu $sp, $sp, 12
+	jr $ra
+
+Stack.print:
+	addiu $sp, $sp, -12
+	sw $fp, 12($sp)
+	sw $s0, 8($sp)
+	sw $ra, 4($sp)
+	addiu $fp, $sp, 4
+	move $s0, $a0
+	la $a0, str_const1
+	li $v0, 4
+	syscall
+	move $a0, $s0
+	lw $fp, 12($sp)
+	lw $s0, 8($sp)
+	lw $ra, 4($sp)
+	addiu $sp, $sp, 12
+	jr $ra
+
+Stack.top:
+	addiu $sp, $sp, -12
+	sw $fp, 12($sp)
+	sw $s0, 8($sp)
+	sw $ra, 4($sp)
+	addiu $fp, $sp, 4
+	move $s0, $a0
+	lw $t1, 12($s0)
+	bne $t1, $zero, top_not_empty
+	la $a0, str_const0
+	li $t1, 1
+	jal _dispatch_abort
+top_not_empty:
+	move $a0, $t1
+	jal StackNode.getItem
+	lw $fp, 12($sp)
+	lw $s0, 8($sp)
+	lw $ra, 4($sp)
+	addiu $sp, $sp, 12
+	jr $ra
+# ========== 代码生成完成 ==========
+
+# end of generated code

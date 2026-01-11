@@ -1,0 +1,13 @@
+execve("/home/tchen/Desktop/cool/bin/i686/parser", ["/home/tchen/Desktop/cool/bin/i68"..., "minimal.lex"], 0x7fffabb0fb78 /* 50 vars */) = 0
+strace: [ Process PID=6636 runs in 32 bit mode. ]
+uname({sysname="Linux", nodename="ubuntu", ...}) = 0
+brk(NULL)                               = 0x8985000
+brk(0x8985cd0)                          = 0x8985cd0
+set_thread_area({entry_number=-1, base_addr=0x8985830, limit=0x0fffff, seg_32bit=1, contents=0, read_exec_only=0, limit_in_pages=1, seg_not_present=0, useable=1}) = 0 (entry_number=12)
+brk(0x89a6cd0)                          = 0x89a6cd0
+brk(0x89a7000)                          = 0x89a7000
+ioctl(0, TCGETS, {B38400 opost isig icanon echo ...}) = 0
+fstat64(0, {st_mode=S_IFCHR|0620, st_rdev=makedev(0x88, 0), ...}) = 0
+mmap2(NULL, 4096, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0xf7f0a000
+read(0, strace: Process 6636 detached
+ <detached ...>

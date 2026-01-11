@@ -1,0 +1,27 @@
+#1
+_program
+  #1
+  _class
+    Main
+    IO
+    "test_simple_io.cl"
+    (
+    #2
+    _method
+      main
+      Object
+      #3
+      _dispatch
+        #3
+        _object
+          self
+        : SELF_TYPE
+        out_string
+        (
+        #3
+        _string
+          "Hello from dispatch!"
+        : String
+        )
+      : SELF_TYPE
+    )

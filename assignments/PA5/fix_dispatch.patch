@@ -1,0 +1,57 @@
+--- cgen.cc.backup
++++ cgen.cc
+@@ -1210,30 +1210,49 @@
+ void dispatch_class::code(ostream &s, Environment env) {
+     if (cgen_debug) {
+         s << "# Dynamic dispatch: " << name->get_string() << endl;
+     }
+     
++    // 获取参数列表
+     std::vector<Expression> actuals = GetActuals();
+     int arg_count = actuals.size();
+     
+-    // 1. 计算所有参数并压栈（从右到左）
++    // 计算所有参数并压栈（从右到左）
+     for (int i = arg_count - 1; i >= 0; i--) {
+         actuals[i]->code(s, env);
+         emit_push(ACC, s);
+     }
+     
+-    // 2. 计算对象表达式（接收者）
++    // 计算对象表达式（接收者）
+     expr->code(s, env);
+     
+-    // 3. 检查对象是否为void
++    // 检查对象是否为void
+     int not_void_label = new_label();
+     emit_bne(ACC, ZERO, not_void_label, s);
+     
+     emit_load_address(ACC, "str_const0", s);
+     emit_load_imm(T1, 1, s);
+     emit_jal("_dispatch_abort", s);
+     
+     emit_label_def(not_void_label, s);
+     
+-    // 4. 根据方法名进行特殊处理（临时实现）
+-    // 我们先实现IO.out_string和IO.out_int的硬编码调用
++    // 通过分发表调用
++    emit_load(T1, 2, ACC, s);  // 加载分发表地址
++    emit_push(ACC, s);         // 保存接收者
++    
++    // 确定方法偏移
++    std::string method_name = name->get_string();
++    int method_offset = 0;
++    
++    if (method_name == "out_string") method_offset = 3;
++    else if (method_name == "out_int") method_offset = 4;
++    else if (method_name == "abort") method_offset = 0;
++    else if (method_name == "type_name") method_offset = 1;
++    else if (method_name == "copy") method_offset = 2;
++    
++    emit_load(T1, method_offset, T1, s);  // 加载方法地址
++    emit_jalr(T1, s);                     // 调用方法
++    
++    // 清理栈
++    if (arg_count > 0) emit_addiu(SP, SP, arg_count * 4, s);
++    emit_addiu(SP, SP, 4, s);  // 弹出接收者
+ }

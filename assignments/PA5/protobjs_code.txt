@@ -1,0 +1,4 @@
+void CgenClassTable::code_protObjs() {
+    if (cgen_debug) {
+        str << "# Generating prototype objects\n";
+    }

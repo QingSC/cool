@@ -1,0 +1,22 @@
+#!/bin/bash
+
+if [ $# -eq 0 ]; then
+    echo "Usage: mycoolc file.cl"
+    exit 1
+fi
+
+INPUT_FILE=$1
+OUTPUT_FILE="${INPUT_FILE%.cl}.s"
+
+echo "Compiling $INPUT_FILE -> $OUTPUT_FILE"
+
+# 正确的编译流水线：每个组件处理前一个组件的输出
+./lexer $INPUT_FILE > lexer.tmp
+./parser < lexer.tmp > parser.tmp
+./semant < parser.tmp > semant.tmp  
+./cgen < semant.tmp > $OUTPUT_FILE
+
+echo "Compilation completed: $OUTPUT_FILE"
+
+# 清理临时文件
+rm -f lexer.tmp parser.tmp semant.tmp

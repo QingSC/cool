@@ -1,0 +1,38 @@
+SPIM Version 6.5 of January 4, 2003
+Copyright 1990-2003 by James R. Larus (larus@cs.wisc.edu).
+All Rights Reserved.
+See the file README for a full copyright notice.
+Loaded: ../lib/trap.handler
+spim: (parser) Label is defined for the second time on line 432 of file /home/tchen/Desktop/cool/assignments/PA5/test_final_fixed.s
+	  Object.abort:
+	              ^
+spim: (parser) Label is defined for the second time on line 450 of file /home/tchen/Desktop/cool/assignments/PA5/test_final_fixed.s
+	  Object.type_name:
+	                  ^
+spim: (parser) Label is defined for the second time on line 466 of file /home/tchen/Desktop/cool/assignments/PA5/test_final_fixed.s
+	  Object.copy:
+	             ^
+spim: (parser) Label is defined for the second time on line 483 of file /home/tchen/Desktop/cool/assignments/PA5/test_final_fixed.s
+	  IO.out_string:
+	               ^
+spim: (parser) Label is defined for the second time on line 504 of file /home/tchen/Desktop/cool/assignments/PA5/test_final_fixed.s
+	  IO.out_int:
+	            ^
+spim: (parser) Label is defined for the second time on line 524 of file /home/tchen/Desktop/cool/assignments/PA5/test_final_fixed.s
+	  IO.in_string:
+	              ^
+spim: (parser) Label is defined for the second time on line 530 of file /home/tchen/Desktop/cool/assignments/PA5/test_final_fixed.s
+	  IO.in_int:
+	           ^
+spim: (parser) Label is defined for the second time on line 536 of file /home/tchen/Desktop/cool/assignments/PA5/test_final_fixed.s
+	  String.length:
+	               ^
+spim: (parser) Label is defined for the second time on line 542 of file /home/tchen/Desktop/cool/assignments/PA5/test_final_fixed.s
+	  String.concat:
+	               ^
+spim: (parser) Label is defined for the second time on line 548 of file /home/tchen/Desktop/cool/assignments/PA5/test_final_fixed.s
+	  String.substr:
+	               ^
+Exception occurred at PC=0x10010660
+  Bad address in text read: 0x10010660
+  Exception 6  [Bad address in text read]  Execution aborted
